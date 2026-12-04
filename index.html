@@ -1,251 +1,385 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio de Fernando: desarrollo de software con Java, Spring Boot, Angular, bases de datos relacionales y ciberseguridad.">
-    <title>Fernando | Desarrollador de Software</title>
+    <meta name="description" content="Fernando Ibarra: desarrollador de software Full Stack con Java, Spring Boot, Angular y PostgreSQL. Camino hacia la ciberseguridad ofensiva.">
+    <meta name="theme-color" content="#060a0c">
+    <meta property="og:title" content="Fernando Ibarra — Desarrollador Full Stack & Ciberseguridad">
+    <meta property="og:description" content="Java, Spring Boot, Angular, PostgreSQL. Seguridad desde el primer commit.">
+    <meta property="og:type" content="website">
+    <title>Fernando Ibarra — Desarrollador Full Stack & Ciberseguridad</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
 
-    <!-- NAVBAR -->
-    <header class="sticky-top">
-        <nav class="navbar navbar-expand-md" aria-label="Navegación principal">
-            <div class="container">
-                <a class="navbar-brand mono" href="#inicio">&lt;fernando<span>/&gt;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                    aria-controls="menu" aria-expanded="false" aria-label="Abrir o cerrar el menú">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse justify-content-md-end" id="menu">
-                    <ul class="navbar-nav gap-md-2">
-                        <li class="nav-item"><a class="nav-link" data-seccion="inicio" href="#inicio">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" data-seccion="stack" href="#stack">Stack</a></li>
-                        <li class="nav-item"><a class="nav-link" data-seccion="proyectos" href="#proyectos">Proyectos</a></li>
-                        <li class="nav-item"><a class="nav-link" data-seccion="seguridad" href="#seguridad">Seguridad</a></li>
-                        <li class="nav-item"><a class="nav-link" data-seccion="contacto" href="#contacto">Contacto</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="wrap header__in">
+            <a class="brand mono" href="#inicio" aria-label="Fernando Ibarra, inicio">
+                <span class="brand__dot"></span>Fernando Ibarra<span class="brand__slash"></span>
+            </a>
+
+            <button class="burger" id="burger" aria-label="Abrir o cerrar el menú" aria-expanded="false" aria-controls="nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <a href="#inicio" data-sec="inicio">Inicio</a>
+                <a href="#especialidades" data-sec="especialidades">Especialidades</a>
+                <a href="#proyectos" data-sec="proyectos">Proyectos</a>
+                <a href="#arsenal" data-sec="arsenal">Arsenal</a>
+                <a href="#lado-oscuro" data-sec="lado-oscuro">Lado oscuro</a>
+                <a href="#contacto" data-sec="contacto" class="nav__cta">Contacto</a>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
 
         <!-- HERO -->
-        <section id="inicio" class="hero">
-            <div class="container">
-                <div class="row align-items-center g-5">
-                    <div class="col-lg-7">
-                        <p class="mono etiqueta">$ whoami</p>
-                        <h1>Hola, soy <span class="acento">Fernando</span>.<br>Desarrollo software seguro y escalable.</h1>
-                        <p class="lead-texto">
-                            Ingeniero de desarrollo en Popayán, Colombia. Construyo aplicaciones web
-                            con <strong>Java y Spring Boot</strong> en el backend, <strong>Angular</strong> en el frontend
-                            y <strong>bases de datos relacionales</strong>, con la seguridad presente desde el diseño.
-                        </p>
-                        <div class="d-flex flex-wrap gap-3">
-                            <a href="#proyectos" class="btn btn-acento">Ver proyectos</a>
-                            <a href="#contacto" class="btn btn-borde">Contáctame</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-5">
-                        <div class="terminal" aria-hidden="true">
-                            <div class="terminal__barra"><span></span><span></span><span></span></div>
-                            <pre class="mono"><span class="c">// perfil.java</span>
-<span class="k">public record</span> <span class="t">Desarrollador</span>(
-  String rol,
-  List&lt;String&gt; backend,
-  List&lt;String&gt; frontend,
-  List&lt;String&gt; datos,
-  List&lt;String&gt; seguridad
-) {}
+        <section class="hero" id="inicio">
+            <div class="wrap hero__grid">
+                <div class="hero__texto">
+                    <p class="estado mono">
+                        <span class="pulso"></span> Disponible para nuevos proyectos · Popayán, Colombia
+                    </p>
 
-<span class="k">var</span> yo = <span class="k">new</span> <span class="t">Desarrollador</span>(
-  <span class="s">"Software &amp; Soporte"</span>,
-  List.of(<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>),
-  List.of(<span class="s">"Angular"</span>, <span class="s">"Bootstrap"</span>),
-  List.of(<span class="s">"MariaDB"</span>, <span class="s">"SQL"</span>),
-  List.of(<span class="s">"OWASP"</span>, <span class="s">"JWT"</span>)
-);</pre>
-                        </div>
+                    <p class="kicker mono">PORTAFOLIO · 2026 · FULLSTACK + SEGURIDAD</p>
+
+                    <h1 class="titular">
+                        Desarrollador<br>
+                        <span class="verde">Full Stack</span>
+                    </h1>
+
+                    <p class="escribe mono" aria-live="off">
+                        <span class="prompt">$</span> <span id="typed"></span><span class="cursor">▍</span>
+                    </p>
+
+                    <p class="lead">
+                        Soy <strong>Fernando Ibarra</strong>. Construyo aplicaciones con
+                        <strong>Java, Spring Boot y Angular</strong> sobre bases de datos relacionales,
+                        y me estoy formando para dedicarme a la <strong>ciberseguridad ofensiva</strong>.
+                        Para defender un sistema primero hay que entender cómo se rompe.
+                    </p>
+
+                    <div class="acciones">
+                        <a href="#proyectos" class="btn btn--verde">Ver proyectos <span>→</span></a>
+                        <a href="#contacto" class="btn btn--linea">Hablemos</a>
                     </div>
                 </div>
+
+                <div class="hero__visual">
+                    <figure class="retrato">
+                        <div class="retrato__marco" id="marco">
+                            <img id="foto" src="img/fotofernando.jpg" alt="Retrato de Fernando Ibarra, desarrollador de software" width="480" height="600">
+                            <div class="retrato__scan" aria-hidden="true"></div>
+                            <i class="esq esq--tl" aria-hidden="true"></i>
+                            <i class="esq esq--tr" aria-hidden="true"></i>
+                            <i class="esq esq--bl" aria-hidden="true"></i>
+                            <i class="esq esq--br" aria-hidden="true"></i>
+                            <span class="hud hud--t mono">SUJETO: FERNANDO // DEV</span>
+                            <span class="hud hud--b mono">JAVA · SPRING · ANGULAR</span>
+                        </div>
+                        <div class="sable" aria-hidden="true"></div>
+                        <figcaption class="retrato__lado mono" aria-hidden="true">FULLSTACK / SECURITY / RED TEAM</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="wrap datos">
+                <div class="dato"><b>03</b><span>Proyectos en línea</span></div>
+                <div class="dato"><b>API</b><span>Java + Spring Boot</span></div>
+                <div class="dato"><b>SQL</b><span>PostgreSQL</span></div>
+                <div class="dato"><b>→ RT</b><span>Meta: Red Team</span></div>
             </div>
         </section>
 
-        <!-- STACK -->
-        <section id="stack" class="seccion alt">
-            <div class="container">
-                <p class="mono etiqueta">01 / stack</p>
-                <h2>Tecnologías con las que trabajo</h2>
-                <div class="row g-4 mt-1">
-                    <div class="col-md-6 col-lg-3">
-                        <article class="skill">
-                            <i class="bi bi-cup-hot" aria-hidden="true"></i>
-                            <h3>Java &amp; Spring Boot</h3>
-                            <p>APIs REST, capas controller/service/repository, Spring Data y Spring Security.</p>
-                        </article>
-                    </div>
-                    <div class="col-md-6 col-lg-3">
-                        <article class="skill">
-                            <i class="bi bi-window-stack" aria-hidden="true"></i>
-                            <h3>Angular</h3>
-                            <p>Componentes, servicios, formularios reactivos y consumo de APIs con HttpClient.</p>
-                        </article>
-                    </div>
-                    <div class="col-md-6 col-lg-3">
-                        <article class="skill">
-                            <i class="bi bi-database" aria-hidden="true"></i>
-                            <h3>Bases de datos relacionales</h3>
-                            <p>Modelado, consultas SQL, índices e integridad de datos con MariaDB.</p>
-                        </article>
-                    </div>
-                    <div class="col-md-6 col-lg-3">
-                        <article class="skill">
-                            <i class="bi bi-shield-lock" aria-hidden="true"></i>
-                            <h3>Ciberseguridad</h3>
-                            <p>Buenas prácticas OWASP, autenticación, validación de entradas y manejo seguro de datos.</p>
-                        </article>
-                    </div>
+        <!-- TICKER -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__pista">
+                <span>CIBERSEGURIDAD ✦ PENTESTING ÉTICO ✦ JAVA ✦ SPRING BOOT ✦ OWASP ✦ RED TEAM ✦ </span>
+                <span>CIBERSEGURIDAD ✦ PENTESTING ÉTICO ✦ JAVA ✦ SPRING BOOT ✦ OWASP ✦ RED TEAM ✦ </span>
+                <span>CIBERSEGURIDAD ✦ PENTESTING ÉTICO ✦ JAVA ✦ SPRING BOOT ✦ OWASP ✦ RED TEAM ✦ </span>
+                <span>CIBERSEGURIDAD ✦ PENTESTING ÉTICO ✦ JAVA ✦ SPRING BOOT ✦ OWASP ✦ RED TEAM ✦ </span>
+            </div>
+        </div>
+
+        <!-- ESPECIALIDADES -->
+        <section class="seccion" id="especialidades">
+            <div class="wrap">
+                <p class="etiqueta mono">ESPECIALIDADES</p>
+                <h2 class="reveal">Cuatro frentes. <span class="verde">Un solo desarrollador.</span></h2>
+                <p class="sub reveal">Del servidor a la interfaz, con la seguridad pensada desde el diseño y no como parche al final.</p>
+
+                <div class="grid4">
+                    <article class="card reveal">
+                        <span class="card__n mono">01 <i>↗</i></span>
+                        <h3>Backend con Java</h3>
+                        <p>APIs REST con Spring Boot, arquitectura por capas (controller, service, repository), DTOs y entidades JPA.</p>
+                        <ul class="tags mono"><li>Java</li><li>Spring Boot</li><li>JPA</li><li>Maven</li></ul>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__n mono">02 <i>↗</i></span>
+                        <h3>Frontend</h3>
+                        <p>Interfaces responsivas con Angular, JavaScript, HTML y CSS. Consumo de APIs y estado persistente en el navegador.</p>
+                        <ul class="tags mono"><li>Angular</li><li>JavaScript</li><li>Bootstrap</li><li>HTML/CSS</li></ul>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__n mono">03 <i>↗</i></span>
+                        <h3>Bases de datos</h3>
+                        <p>Modelado relacional, consultas SQL e integridad de datos. Persistencia con PostgreSQL conectada al backend.</p>
+                        <ul class="tags mono"><li>PostgreSQL</li><li>SQL</li><li>Modelado</li><li>pgAdmin</li></ul>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__n mono">04 <i>↗</i></span>
+                        <h3>Ciberseguridad</h3>
+                        <p>Buenas prácticas OWASP, validación de entradas, prevención de XSS e inyección SQL. Mi camino a futuro.</p>
+                        <ul class="tags mono"><li>OWASP</li><li>JWT</li><li>Redes</li><li>Linux</li></ul>
+                    </article>
                 </div>
-                <p class="mono chips mt-4">
-                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap 5</span>
-                    <span>Git</span><span>REST</span><span>Maven</span><span>Linux</span>
-                </p>
             </div>
         </section>
 
         <!-- PROYECTOS -->
-        <section id="proyectos" class="seccion">
-            <div class="container">
-                <p class="mono etiqueta">02 / proyectos</p>
-                <h2>Proyectos destacados</h2>
+        <section class="seccion seccion--alt" id="proyectos">
+            <div class="wrap">
+                <p class="etiqueta mono">EXPEDIENTES</p>
+                <h2 class="reveal">Proyectos <span class="verde">en producción</span></h2>
+                <p class="sub reveal">Tres proyectos desplegados y navegables. Abre el expediente y pruébalos.</p>
 
-                <div class="row g-4 mt-1">
+                <div class="proyectos">
 
                     <!-- Proyecto 1 -->
-                    <div class="col-lg-6">
-                        <article class="proyecto">
-                            <div class="proyecto__cabecera mono">
-                                <span class="punto"></span> cuatrocancha-fc
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <h3>CuatroCancha FC</h3>
-                                <p class="proyecto__tipo">Tienda web de artículos de fútbol</p>
+                    <article class="proy reveal">
+                        <header class="proy__top mono">
+                            <span><i class="led"></i> EXPEDIENTE 01</span>
+                            <span>CIBERSEGURIDAD · HTML · CSS · JS</span>
+                        </header>
+                        <div class="proy__cuerpo">
+                            <div class="proy__info">
+                                <h3>SecTask</h3>
+                                <p class="proy__tipo mono">Planificador de tareas para profesionales de ciberseguridad</p>
                                 <p>
-                                    Catálogo de 12 productos generado dinámicamente desde un arreglo de datos,
-                                    con búsqueda, filtros por categoría y ordenamiento. Incluye carrito lateral
-                                    persistente, ranking de más vendidos y accesibilidad (aria, foco visible,
-                                    reducción de movimiento).
+                                    Aplicación web para organizar el trabajo de un analista de seguridad. Cada tarea se
+                                    clasifica por área (Pentesting / Red Team, Blue Team / SOC, DFIR, Threat Intelligence,
+                                    AppSec, Cloud, GRC), severidad, estado, fecha de entrega y referencia CVE o ticket.
                                 </p>
-                                <ul class="proyecto__lista">
-                                    <li>Carrito con cantidades, total y simulación de compra</li>
-                                    <li>Persistencia con <code>localStorage</code> sincronizada entre pestañas</li>
-                                    <li>Escape de HTML en el render para prevenir XSS</li>
+                                <ul class="lista">
+                                    <li>Contadores de tareas totales, pendientes, en proceso y finalizadas</li>
+                                    <li>Formulario con validaciones y filtros por estado</li>
+                                    <li>Diseñado para el flujo real de un equipo de seguridad</li>
                                 </ul>
-                                <p class="mono chips">
-                                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap 5</span>
-                                </p>
-                                <div class="d-flex gap-3">
-                                    <a href="#" class="btn btn-acento btn-sm">Ver demo</a>
-                                    <a href="#" class="btn btn-borde btn-sm"><i class="bi bi-github" aria-hidden="true"></i> Código</a>
+                                <ul class="tags mono"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>DOM</li></ul>
+                                <div class="acciones">
+                                    <a class="btn btn--verde btn--sm" href="https://guido102002.github.io/proyectoTareas/" target="_blank" rel="noopener noreferrer">Abrir expediente →</a>
+                                    <a class="btn btn--linea btn--sm" href="https://github.com/guido102002" target="_blank" rel="noopener noreferrer">GitHub</a>
                                 </div>
                             </div>
-                        </article>
-                    </div>
+                            <div class="proy__visual" aria-hidden="true">
+                                <pre class="mono"><span class="d">// sectask.js</span>
+<span class="k">const</span> tarea = {
+  area:      <span class="s">"Pentesting / Red Team"</span>,
+  severidad: <span class="s">"Crítica"</span>,
+  estado:    <span class="s">"En proceso"</span>,
+  cve:       <span class="s">"CVE-2026-XXXX"</span>
+};</pre>
+                            </div>
+                        </div>
+                    </article>
 
                     <!-- Proyecto 2 -->
-                    <div class="col-lg-6">
-                        <article class="proyecto">
-                            <div class="proyecto__cabecera mono">
-                                <span class="punto"></span> barberia-estilo-urbano
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <h3>Barbería Estilo Urbano</h3>
-                                <p class="proyecto__tipo">Sitio web multipágina para una barbería</p>
+                    <article class="proy reveal">
+                        <header class="proy__top mono">
+                            <span><i class="led"></i> EXPEDIENTE 02</span>
+                            <span>FULL STACK · JAVA · SPRING BOOT · POSTGRESQL</span>
+                        </header>
+                        <div class="proy__cuerpo">
+                            <div class="proy__info">
+                                <h3>Trips Barber Club</h3>
+                                <p class="proy__tipo mono">Sistema de reservas para barbería · Frontend + Backend propio</p>
                                 <p>
-                                    Sitio con páginas de inicio, quiénes somos y contacto, diseñado con una
-                                    paleta oscura y dorada. Navbar responsive, tarjetas de servicios,
-                                    formulario de contacto con validación y horarios de atención.
+                                    Plataforma de agendamiento con buscador de citas por fecha, servicio, sede y barbero,
+                                    catálogo de servicios, preguntas frecuentes y un panel de administrador. El frontend
+                                    está desplegado y se conecta a una API propia hecha con Java y Spring Boot,
+                                    persistiendo en PostgreSQL.
                                 </p>
-                                <ul class="proyecto__lista">
-                                    <li>Maquetación responsive con el sistema de rejilla de Bootstrap</li>
-                                    <li>Formulario con validación nativa de HTML5</li>
-                                    <li>Estilos propios con variables CSS y HTML semántico</li>
+                                <ul class="lista">
+                                    <li>Backend por capas: config, controllers, dto, entity, repository y service</li>
+                                    <li>Panel de administración de servicios</li>
+                                    <li>Sitio multipágina responsive con contacto directo por WhatsApp</li>
                                 </ul>
-                                <p class="mono chips">
-                                    <span>HTML5</span><span>CSS3</span><span>Bootstrap 5</span><span>Responsive</span>
-                                </p>
-                                <div class="d-flex gap-3">
-                                    <a href="#" class="btn btn-acento btn-sm">Ver demo</a>
-                                    <a href="#" class="btn btn-borde btn-sm"><i class="bi bi-github" aria-hidden="true"></i> Código</a>
+                                <ul class="tags mono"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JPA</li><li>Bootstrap</li><li>REST</li></ul>
+                                <div class="acciones">
+                                    <a class="btn btn--verde btn--sm" href="https://guido102002.github.io/generationFrontend/" target="_blank" rel="noopener noreferrer">Abrir expediente →</a>
+                                    <a class="btn btn--linea btn--sm" href="https://github.com/guido102002" target="_blank" rel="noopener noreferrer">GitHub</a>
                                 </div>
                             </div>
-                        </article>
-                    </div>
+                            <div class="proy__visual" aria-hidden="true">
+                                <pre class="mono"><span class="d">// barberclub.generationbackend</span>
+├─ <span class="t">config</span>
+├─ <span class="t">controllers</span>
+├─ <span class="t">dto</span>
+├─ <span class="t">entity</span>
+├─ <span class="t">repository</span>
+└─ <span class="t">service</span>
+
+<span class="d">// PostgreSQL · REST · JPA</span></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 3 -->
+                    <article class="proy reveal">
+                        <header class="proy__top mono">
+                            <span><i class="led"></i> EXPEDIENTE 03</span>
+                            <span>E-COMMERCE · PROYECTO EN EQUIPO · HACKATHON</span>
+                        </header>
+                        <div class="proy__cuerpo">
+                            <div class="proy__info">
+                                <h3>CuatroCancha FC</h3>
+                                <p class="proy__tipo mono">Tienda web de artículos de fútbol</p>
+                                <p>
+                                    Tienda online construida en equipo durante un hackathon. Catálogo dinámico con búsqueda,
+                                    filtros por categoría y ordenamiento, ranking de más vendidos y un carrito lateral que
+                                    conserva los productos aunque recargues la página.
+                                </p>
+                                <ul class="lista">
+                                    <li>Carrito con cantidades y total, persistido con <code>localStorage</code></li>
+                                    <li>Búsqueda, filtros y ordenamiento del catálogo</li>
+                                    <li>Preguntas frecuentes y diseño responsive</li>
+                                </ul>
+                                <ul class="tags mono"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>localStorage</li></ul>
+                                <div class="acciones">
+                                    <a class="btn btn--verde btn--sm" href="https://crtiandev.github.io/CuatroCanchaFC/" target="_blank" rel="noopener noreferrer">Abrir expediente →</a>
+                                    <a class="btn btn--linea btn--sm" href="https://github.com/crtiandev/CuatroCanchaFC" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                </div>
+                            </div>
+                            <div class="proy__visual" aria-hidden="true">
+                                <pre class="mono"><span class="d">// carrito.js</span>
+<span class="k">function</span> <span class="t">guardar</span>() {
+  localStorage.<span class="t">setItem</span>(
+    <span class="s">"carrito"</span>,
+    JSON.<span class="t">stringify</span>(items)
+  );
+}</pre>
+                            </div>
+                        </div>
+                    </article>
 
                 </div>
             </div>
         </section>
 
-        <!-- SEGURIDAD -->
-        <section id="seguridad" class="seccion alt">
-            <div class="container">
-                <div class="row g-5 align-items-center">
-                    <div class="col-lg-5">
-                        <p class="mono etiqueta">03 / seguridad</p>
-                        <h2>La seguridad no es un extra</h2>
-                        <p class="lead-texto mb-0">
-                            Desarrollo pensando en proteger los datos y a los usuarios desde la primera línea de código.
-                        </p>
+        <!-- ARSENAL -->
+        <section class="seccion" id="arsenal">
+            <div class="wrap">
+                <p class="etiqueta mono">ARSENAL // 2026</p>
+                <h2 class="reveal">Las armas de <span class="verde">mi stack</span></h2>
+
+                <div class="arsenal">
+                    <div class="arma reveal">
+                        <span class="arma__n mono">01</span>
+                        <h3>Backend</h3>
+                        <ul><li>Java</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Maven</li><li>REST</li></ul>
                     </div>
-                    <div class="col-lg-7">
-                        <ul class="list-unstyled seg">
-                            <li><i class="bi bi-check2-square" aria-hidden="true"></i> Prevención de inyección SQL con consultas parametrizadas y JPA.</li>
-                            <li><i class="bi bi-check2-square" aria-hidden="true"></i> Protección contra XSS: escape de salida y validación de entradas.</li>
-                            <li><i class="bi bi-check2-square" aria-hidden="true"></i> Autenticación y autorización con Spring Security y tokens JWT.</li>
-                            <li><i class="bi bi-check2-square" aria-hidden="true"></i> Contraseñas con hash (BCrypt) y manejo cuidadoso de secretos.</li>
-                            <li><i class="bi bi-check2-square" aria-hidden="true"></i> Guía del OWASP Top 10 como lista de revisión en cada proyecto.</li>
-                        </ul>
+                    <div class="arma reveal">
+                        <span class="arma__n mono">02</span>
+                        <h3>Frontend</h3>
+                        <ul><li>Angular</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Bootstrap 5</li></ul>
+                    </div>
+                    <div class="arma reveal">
+                        <span class="arma__n mono">03</span>
+                        <h3>Datos</h3>
+                        <ul><li>PostgreSQL</li><li>MariaDB</li><li>SQL</li><li>pgAdmin</li></ul>
+                    </div>
+                    <div class="arma reveal">
+                        <span class="arma__n mono">04</span>
+                        <h3>Herramientas</h3>
+                        <ul><li>Git &amp; GitHub</li><li>IntelliJ IDEA</li><li>VS Code</li><li>Docker</li><li>Linux</li></ul>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- LADO OSCURO -->
+        <section class="seccion oscuro" id="lado-oscuro">
+            <div class="wrap oscuro__grid">
+                <div>
+                    <p class="etiqueta mono">EL LADO OSCURO</p>
+                    <h2 class="reveal">Elegí el <span class="verde">lado oscuro</span> del código</h2>
+                    <div class="sable sable--h" aria-hidden="true"></div>
+                    <p class="lead reveal">
+                        No es una moda: para proteger un sistema hay que pensar como quien lo ataca.
+                        Por eso mi rumbo es la ciberseguridad, con foco en <strong>Red Team</strong> y pentesting ético,
+                        siempre dentro del marco legal y con el objetivo de volver más fuertes los sistemas que construyo.
+                    </p>
+                    <p class="sello mono reveal">&gt; El poder de entender el ataque. La disciplina de usarlo para defender.</p>
+                </div>
+
+                <ol class="ruta">
+                    <li class="reveal">
+                        <span class="ruta__fase mono">FASE 01</span>
+                        <h3>Fundamentos</h3>
+                        <p>Redes, Linux, HTTP, bases de datos y programación sólida.</p>
+                    </li>
+                    <li class="reveal">
+                        <span class="ruta__fase mono">FASE 02</span>
+                        <h3>Desarrollo seguro</h3>
+                        <p>OWASP Top 10, autenticación con JWT, validación de entradas, XSS e inyección SQL.</p>
+                    </li>
+                    <li class="reveal">
+                        <span class="ruta__fase mono">FASE 03</span>
+                        <h3>Red Team</h3>
+                        <p>Pentesting ético, laboratorios CTF, reconocimiento y explotación controlada.</p>
+                    </li>
+                    <li class="reveal">
+                        <span class="ruta__fase mono">FASE 04</span>
+                        <h3>Especialización</h3>
+                        <p>Certificaciones y estudios avanzados en ciberseguridad.</p>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- CONTACTO -->
-        <section id="contacto" class="seccion text-center">
-            <div class="container">
-                <p class="mono etiqueta justify-content-center">04 / contacto</p>
-                <h2>¿Trabajamos juntos?</h2>
-                <p class="lead-texto mx-auto">Escríbeme si tienes un proyecto, una oportunidad o quieres conversar sobre software.</p>
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    <a href="mailto:tucorreo@ejemplo.com" class="btn btn-acento"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
-                    <a href="#" class="btn btn-borde"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
-                    <a href="#" class="btn btn-borde"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <section class="seccion cta" id="contacto">
+            <div class="wrap">
+                <p class="etiqueta mono">SIGUIENTE PASO</p>
+                <h2 class="cta__titular reveal">¿Construimos algo <span class="verde">brutal</span>?</h2>
+                <p class="sub sub--c reveal">Cuéntame tu idea o tu oportunidad. Yo pongo el código, el criterio y la capa de seguridad.</p>
+
+                <div class="acciones acciones--c">
+                    <a class="btn btn--verde" href="mailto:fernandomajin42@gmail.com">Escribirme</a>
+                    <button class="btn btn--linea" id="copiar" type="button" data-email="fernandomajin42@gmail.com">Copiar correo</button>
+                    <a class="btn btn--linea" href="https://github.com/guido102002" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="btn btn--linea" href="https://www.linkedin.com/in/guido-fernando-majin-ibarra-04845b2a6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </div>
+                <p class="correo mono">fernandomajin42@gmail.com</p>
+                <p class="nota mono" id="toast" role="status" aria-live="polite"></p>
+                <p class="lema mono">SIN HUMO. SOLO CÓDIGO.</p>
             </div>
         </section>
 
     </main>
 
     <footer class="pie">
-        <div class="container text-center mono">
-            &copy; <span id="anio">2026</span> Fernando · Popayán, Colombia
+        <div class="wrap pie__in mono">
+            <span>&copy; <span id="anio">2026</span> Guido Fernando Majin Ibarra · Cali, Colombia</span>
+            <span>El Mundo Cambia, La Tecnología Cambia</span>
         </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
